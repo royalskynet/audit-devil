@@ -147,12 +147,12 @@ Fill `verdict.md`. Each `decision:` is one of:
 - `reject` — you verified it is false or the location does not exist; say why in one sentence.
 - `defer` — real but out of scope; record where it is being kept (issue / fixindex / state).
 
-## Loop (/codex-loop)
+## Loop (/dsloop)
 
-`/codex-loop <plan or goal file>` turns the pipeline into a bounded loop: the main session plans and rules, `deep-run` executes in a worktree, and audit-devil with `--preset codex` audits and post-mortems. After ruling on every finding in `verdict.md`, `audit-devil gate <bundle> --ledger <repo>/.audit-devil/loop.tsv` decides whether the loop continues.
+`/dsloop <plan or goal file>` turns the pipeline into a bounded loop: the main session plans and rules, `deep-run` executes in a worktree, and audit-devil with `--preset deepseek` (DeepSeek V4 Pro) audits and post-mortems. After ruling on every finding in `verdict.md`, `audit-devil gate <bundle> --ledger <repo>/.audit-devil/loop.tsv` decides whether the loop continues.
 
 ```bash
-ln -s "$PWD/commands/codex-loop.en.md" ~/.claude/commands/codex-loop.md
+ln -s "$PWD/commands/dsloop.en.md" ~/.claude/commands/dsloop.md
 ```
 
 | gate exit | meaning |

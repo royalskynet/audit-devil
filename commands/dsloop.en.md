@@ -1,5 +1,5 @@
 ---
-description: Main session plans and rules, deep executes, codex audits and post-mortems, rulings feed the next round; gate mechanically decides convergence
+description: Main session plans and rules, deep executes, DeepSeek V4 Pro audits and post-mortems, rulings feed the next round; gate mechanically decides convergence
 argument-hint: "<计划或目标文件> [--repo <路径>] [--max-rounds N]"
 ---
 
@@ -9,7 +9,7 @@ Goal: $ARGUMENTS
 
 - Main session: plans, rules, verifies only. **Never writes product code.**
 - deep: executes via `deep-run <workorder.md> <worktree>` (bare name, in the background).
-- Second model: audit-devil with `--preset codex` by default — audits, post-mortems, proposes optimisations.
+- Second model: audit-devil with `--preset deepseek` by default — audits, post-mortems, proposes optimisations.
 - Without `--repo`, ask `git rev-parse --show-toplevel`; `--max-rounds` defaults to 6.
 
 ## 2. Every round
@@ -22,7 +22,7 @@ Goal: $ARGUMENTS
 6. Pass: `git merge --ff-only` into the main repo, rerun `wo-verify <workorder>` there.
 7. Send for audit:
    ```bash
-   audit-devil bundle --root <repo> --diff <this round's range> --preset codex \
+   audit-devil bundle --root <repo> --diff <this round's range> --preset deepseek \
      --note "<goal, last round's rulings, ask it to post-mortem prior must-fixes and propose optimisations>"
    audit-devil send <bundle>
    audit-devil check <bundle>     # exit 1: reject every fabricated finding
