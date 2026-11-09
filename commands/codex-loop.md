@@ -8,7 +8,7 @@ argument-hint: "<計畫或目標檔> [--repo <路徑>] [--max-rounds N]"
 ## 1. 角色
 
 - codex：**規劃**（寫工單）與**驗收**。規劃前先跑 wheel 找現成方法與資源，不自造。
-- 主 session：裁決工單、裁決審查條目、自己重跑驗收。**不寫產品碼，也不寫工單**；工單不合格就退回 codex 重寫並附理由。
+- 主 session：裁決工單、裁決審查條目、自己重跑驗收。**不寫產品碼，也不寫工單**（唯一例外：第 4 節連敗 2 次的最後一搏）；工單不合格就退回 codex 重寫並附理由。
 - deep：`deep-run <工單.md> <worktree>` 執行（裸名、背景跑）。
 - 第二模型：預設 `--preset codex` 的 audit-devil，負責驗收、驗屍、給優化方案。
 - `--repo` 未給就問 `git rev-parse --show-toplevel`；`--max-rounds` 預設 6。
@@ -51,11 +51,11 @@ argument-hint: "<計畫或目標檔> [--repo <路徑>] [--max-rounds N]"
 | 0 | 收斂，無 accept | 跑最終驗收；commit／push 照使用者指示 |
 | 10 | 還有 accept | accept 條目交 codex 寫成下一張修補工單，回第 1 步 |
 | 3 | 有條目未裁決或缺理由 | 先補 `verdict.md`，再跑 gate |
-| 4 | 連續 3 輪 accept 不降 | **停止盲試**：換方法（codex 重跑 wheel 重規劃，或改派 Opus 子代理）並回報 |
+| 4 | 連續 3 輪 accept 不降 | **停止盲試**：走第 4 節「連敗 2 次」的最後一搏 |
 
 ## 4. 硬規則
 
-- 同一條連敗 2 次 → codex 重跑 wheel 換方法重規劃，或改派 Opus 子代理，不再原路重試。
+- 同一條連敗 2 次 → 最後一搏：主 session 親自跑 `/wheel` 找換法，自己改寫工單，派 deep **一次**，主 session 自己重跑驗收。仍失敗 → **停**，寫摘要總結回報（目標、各輪做法與失敗原文、根因判斷、剩餘缺口、建議下一步），不再派任何執行人。
 - 修法由 codex 規劃、主 session 裁決；主 session 可退回，不照單全收。
 - 驗收不放寬既有斷言。
 - 突變驗證：拿掉這輪的修正，對應測試必須 fail。
