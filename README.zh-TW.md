@@ -149,11 +149,7 @@ intent; when in doubt, ask-user. no-op = informational.
 
 ## 迴圈（/dsloop）
 
-`/dsloop <計畫或目標檔>` 把整條流程包成有上限的迴圈：DeepSeek V4 Pro 規劃、主 session 裁決，`deep-run` 在 worktree 執行，audit-devil 以 `--preset deepseek`（DeepSeek V4 Pro）驗收與驗屍。逐條填完 `verdict.md` 後，`audit-devil gate <bundle> --ledger <repo>/.audit-devil/loop.tsv` 機械判定要不要再打一輪。
-
-```bash
-ln -s "$PWD/commands/dsloop.md" ~/.claude/commands/dsloop.md
-```
+以 audit-devil 為審計核心的「規劃 → 執行 → 審計」迴圈已拆成獨立 repo：[royalskynet/dsloop](https://github.com/royalskynet/dsloop)。它用 `audit-devil gate <bundle> --ledger <repo>/.audit-devil/loop.tsv` 判定要不要再跑一輪。
 
 | gate exit | 意義 |
 | --- | --- |
