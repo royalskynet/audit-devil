@@ -149,7 +149,7 @@ Fill `verdict.md`. Each `decision:` is one of:
 
 ## Loop (/dsloop)
 
-`/dsloop <plan or goal file>` turns the pipeline into a bounded loop: the main session plans and rules, `deep-run` executes in a worktree, and audit-devil with `--preset deepseek` (DeepSeek V4 Pro) audits and post-mortems. After ruling on every finding in `verdict.md`, `audit-devil gate <bundle> --ledger <repo>/.audit-devil/loop.tsv` decides whether the loop continues.
+`/dsloop <plan or goal file>` turns the pipeline into a bounded loop: DeepSeek V4 Pro plans, the main session rules, `deep-run` executes in a worktree, and audit-devil with `--preset deepseek` (DeepSeek V4 Pro) audits and post-mortems. After ruling on every finding in `verdict.md`, `audit-devil gate <bundle> --ledger <repo>/.audit-devil/loop.tsv` decides whether the loop continues.
 
 ```bash
 ln -s "$PWD/commands/dsloop.en.md" ~/.claude/commands/dsloop.md

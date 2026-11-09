@@ -149,7 +149,7 @@ intent; when in doubt, ask-user. no-op = informational.
 
 ## 迴圈（/dsloop）
 
-`/dsloop <計畫或目標檔>` 把整條流程包成有上限的迴圈：主 session 規劃與裁決，`deep-run` 在 worktree 執行，audit-devil 以 `--preset deepseek`（DeepSeek V4 Pro）驗收與驗屍。逐條填完 `verdict.md` 後，`audit-devil gate <bundle> --ledger <repo>/.audit-devil/loop.tsv` 機械判定要不要再打一輪。
+`/dsloop <計畫或目標檔>` 把整條流程包成有上限的迴圈：DeepSeek V4 Pro 規劃、主 session 裁決，`deep-run` 在 worktree 執行，audit-devil 以 `--preset deepseek`（DeepSeek V4 Pro）驗收與驗屍。逐條填完 `verdict.md` 後，`audit-devil gate <bundle> --ledger <repo>/.audit-devil/loop.tsv` 機械判定要不要再打一輪。
 
 ```bash
 ln -s "$PWD/commands/dsloop.md" ~/.claude/commands/dsloop.md
