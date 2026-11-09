@@ -13,14 +13,6 @@ argument-hint: "<計畫或目標檔> [--repo <路徑>] [--max-rounds N]"
 - 第二模型：預設 `--preset deepseek` 的 audit-devil（同一個 Pro 模型），負責驗收、驗屍、給優化方案。
 - `--repo` 未給就問 `git rev-parse --show-toplevel`；`--max-rounds` 預設 6。
 
-## 1.5 省 Pro token（Pro 按訂閱額度計，能讓主 session 或腳本先做的不交 Pro）
-
-- 主 session 先跑 `wheel_registry.py find`：有 `[有效]` 卡就把卡貼進 prompt，叫 Pro 直接引用、不重查。
-- 規劃 prompt 自含：目標一句、上輪 accept 條目原文、相關檔的路徑＋行號範圍、驗收用的測試指令。明令只讀列出的範圍，不掃整個 repo、不跑測試。
-- 退回工單只送「哪段、為何不合格」，叫 Pro 改那幾段，不重寫整張。
-- 送審 bundle 只放本輪 diff 與它直接呼叫的檔，不加整個目錄；`--note` 只寫要審的重點。
-- 規格審查只在第 2 步列的條件觸發時才送；機械能判的（lint、exit code、突變）不交 Pro。
-
 ## 2. 每輪步驟
 
 1. Pro 規劃並寫工單 `.audit-devil/<輪次>.md`（四段：任務／驗收〔每行一條指令、exit 0 才算過〕／不動／禁令；開頭一行「輪子：」＝wheel 輪子卡首行）：
